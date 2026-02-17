@@ -1,0 +1,538 @@
+/* ============================================
+   LOOTBOX STYLES (lootbox.css)
+   Theme: Sci-Fi / Cyberpunk Loot Box
+============================================ */
+
+/* --- IMPORT MAIN VARIABLES --- */
+@import url('style.css');
+
+/* --- PAGE LAYOUT --- */
+body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    position: relative;
+    /* Cyberpunk Grid Background */
+    background-image:
+        linear-gradient(rgba(110, 231, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 231, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Vignette Overlay */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, transparent 40%, var(--bg-deep) 90%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Back Button */
+.back-nav {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.back-btn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(20, 20, 35, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    font-family: var(--font-tech);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.back-btn:hover {
+    color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(110, 231, 255, 0.2);
+    transform: translateX(-5px);
+}
+
+/* Page Container */
+.page-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- HEADER --- */
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(110, 231, 255, 0.1);
+    border: 1px solid var(--accent-cyan);
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    box-shadow: 0 0 15px rgba(110, 231, 255, 0.2);
+}
+
+.title {
+    font-family: var(--font-tech);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow:
+        0 0 10px rgba(110, 231, 255, 0.5),
+        2px 2px 0px rgba(255, 107, 157, 0.5);
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 1px;
+    font-family: var(--font-tech);
+}
+
+/* --- LOOT BOX SCENE --- */
+.lootbox-scene {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.lootbox-container {
+    position: relative;
+    width: 220px;
+    height: 180px;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.lootbox-scene:hover .lootbox-container {
+    transform: scale(1.05) rotateY(10deg);
+}
+
+/* Base Body */
+.lootbox-base {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2a2a35 0%, #15151a 100%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 4px solid var(--accent-cyan);
+    border-radius: 12px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 0 30px rgba(0, 0, 0, 0.8);
+
+    /* Decals */
+    background-image:
+        repeating-linear-gradient(45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 255, 255, 0.03) 10px,
+            rgba(255, 255, 255, 0.03) 20px);
+}
+
+/* Lid */
+.lootbox-lid {
+    position: absolute;
+    top: -40px;
+    left: -10px;
+    right: -10px;
+    height: 60px;
+    background: linear-gradient(180deg, #3a3a45 0%, #2a2a35 100%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    transform-origin: 50% 100%;
+    /* Hinge at the back/bottom of lid */
+    transform: perspective(1000px) rotateX(0deg);
+    z-index: 10;
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sci-fi details on lid */
+.lid-detail {
+    width: 60%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Lock */
+.lootbox-lock {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: #1a1a20;
+    border: 2px solid var(--accent-cyan);
+    border-radius: 50%;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(110, 231, 255, 0.2);
+}
+
+.lock-light {
+    width: 20px;
+    height: 20px;
+    background: var(--accent-pink);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-pink);
+    transition: all 0.3s;
+}
+
+/* Inner Glow (Hidden by default) */
+.lootbox-glow {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.5);
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow:
+        0 0 50px 20px white,
+        0 0 100px 50px var(--accent-cyan),
+        0 0 150px 80px var(--accent-pink);
+    z-index: 5;
+}
+
+/* HINT */
+.tap-hint {
+    margin-top: 50px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-tech);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: pulse 2s infinite;
+}
+
+.dot-pulse {
+    width: 8px;
+    height: 8px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--accent-cyan);
+}
+
+
+/* --- OVERLAYS --- */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 15, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+/* MOOD CARD */
+.mood-card {
+    background: rgba(20, 20, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Decoration */
+    position: relative;
+    overflow: hidden;
+}
+
+.mood-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+}
+
+.overlay.open .mood-card {
+    transform: translateY(0);
+}
+
+.mood-title {
+    font-family: var(--font-tech);
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mood-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.mood-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--color);
+    /* Uses var passed inline */
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.mood-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.mood-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+}
+
+.mood-info h4 {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+    font-family: var(--font-main);
+    font-weight: 600;
+}
+
+.mood-info p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.close-btn {
+    margin-top: 24px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-family: var(--font-tech);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.close-btn:hover {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+}
+
+/* NOTE CARD (Holographic Style) */
+.note-wrapper {
+    width: 100%;
+    max-width: 420px;
+    perspective: 1000px;
+}
+
+.note-card {
+    background: rgba(10, 15, 25, 0.9);
+    backdrop-filter: blur(20px);
+    color: var(--accent-cyan);
+    padding: 40px 30px;
+    border: 1px solid rgba(110, 231, 255, 0.3);
+    border-radius: 12px;
+    position: relative;
+    box-shadow:
+        0 0 30px rgba(110, 231, 255, 0.1),
+        inset 0 0 50px rgba(110, 231, 255, 0.05);
+    transform: rotateX(10deg);
+    animation: holoPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Hologram Scan line */
+.note-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(transparent 50%,
+            rgba(110, 231, 255, 0.05) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.note-content {
+    font-family: var(--font-tech);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    min-height: 100px;
+    color: #fff;
+    text-shadow: 0 0 5px var(--accent-cyan);
+}
+
+/* Animated text cursor effect handled by JS ideally, but let's keep it simple for now */
+
+.note-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: 1px solid;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: var(--font-tech);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px currentColor;
+}
+
+.btn-reroll {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+}
+
+.btn-save {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+/* ANIMATIONS */
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes holoPop {
+    from {
+        transform: scale(0.9) translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* CONFETTI (Square Bits) */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    pointer-events: none;
+    z-index: 999;
+}

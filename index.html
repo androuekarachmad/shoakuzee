@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPC Support System // Valentine Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/game.css">
+</head>
+
+<body>
+
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-icon">
+                <i class="ri-gamepad-line"></i>
+            </div>
+            <h1 class="splash-title">NPC SUPPORT SYSTEM</h1>
+            <p class="splash-subtitle">Loading your companion...</p>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+            <p class="splash-status" id="splash-status">Initializing...</p>
+        </div>
+    </div>
+
+    <!-- Outer Background -->
+    <div class="outer-bg"></div>
+
+    <!-- Main Window Container -->
+    <div class="app-window anim-target" data-anim-delay="0">
+
+        <!-- Window Title Bar -->
+        <div class="window-bar">
+            <div class="window-controls">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="window-title glitch-text" data-text="NPC SUPPORT SYSTEM">NPC SUPPORT SYSTEM</div>
+            <button class="theme-toggle" id="theme-toggle" title="Toggle Light/Dark Mode">
+                <i class="ri-moon-line" id="theme-icon"></i>
+            </button>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="app-body">
+
+            <!-- LEFT: Icon Sidebar -->
+            <nav class="sidebar-nav anim-target" data-anim-delay="100">
+                <div class="nav-logo"><i class="ri-gamepad-line"></i></div>
+                <ul class="nav-links">
+                    <li class="active"><i class="ri-home-heart-line"></i><span>Base</span></li>
+                    <li><i class="ri-timer-line"></i><span>Quest</span></li>
+                    <li><i class="ri-music-2-line"></i><span>Radio</span></li>
+                    <li><i class="ri-task-line"></i><span>Todo</span></li>
+                </ul>
+                <div class="nav-spacer"></div>
+                <div class="nav-bottom"><i class="ri-settings-3-line"></i></div>
+            </nav>
+
+            <!-- CENTER: Main Canvas (Focus Zone) -->
+            <main class="main-canvas anim-target" data-anim-delay="200">
+                <!-- Hero Title with Dynamic Greeting -->
+                <h1 class="hero-title glitch-text" data-text="SYSTEM ONLINE" id="dynamic-greeting">SYSTEM ONLINE</h1>
+
+                <!-- NPC Character Image (Anime Girl) -->
+                <img src="assets/img/cat.png" alt="NPC Support Character" class="npc-character"
+                    onerror="this.style.display='none'">
+
+                <!-- Quest Timer Display with Progress Ring -->
+                <div class="quest-timer-display">
+                    <svg class="progress-ring" viewBox="0 0 220 220" width="220" height="220">
+                        <circle class="progress-ring-bg" cx="110" cy="110" r="100" />
+                        <circle class="progress-ring-circle" id="progress-circle" cx="110" cy="110" r="100" />
+                    </svg>
+                    <div class="timer-content">
+                        <span class="timer-label">FOCUS MODE</span>
+                        <span class="timer-value" id="pomodoro-timer">25:00</span>
+                        <span class="timer-sessions" id="session-count">Sesi: 0</span>
+                    </div>
+                </div>
+
+                <!-- Floating Status Tags (Dynamic) -->
+                <div class="floating-elements">
+                    <span class="float-tag small" id="tag-buff" style="top: 22%; left: 8%;">☕ Caffeine Active</span>
+                    <span class="float-tag" id="tag-status" style="top: 32%; left: 5%;">Status: Coding</span>
+                    <span class="float-tag small" id="tag-hp" style="top: 42%; left: 12%;">HP: 100%</span>
+                </div>
+
+                <!-- Timer Controls Panel -->
+                <div class="controls-panel">
+                    <div class="tools-row">
+                        <button class="tool-btn active" id="timer-start" title="Start"><i
+                                class="ri-play-fill"></i></button>
+                        <button class="tool-btn" id="timer-pause" title="Pause"><i class="ri-pause-fill"></i></button>
+                        <button class="tool-btn" id="timer-reset" title="Reset"><i class="ri-restart-line"></i></button>
+                    </div>
+                    <div class="action-row">
+                        <button class="pill-btn dark" data-time="15">15m</button>
+                        <button class="pill-btn dark" data-time="25">25m</button>
+                        <button class="pill-btn dark active" data-time="45">45m</button>
+                        <button class="pill-btn yellow" data-time="5">Break</button>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Shortcut Input Bar -->
+                <div class="input-bar">
+                    <div class="input-field">
+                        <span class="hash"><i class="ri-message-3-line"></i></span>
+                        <input type="text" id="wa-message" placeholder="Summon Support... (ketik pesan SOS)">
+                        <button class="send-btn interactive-btn" id="wa-send"><i
+                                class="ri-send-plane-fill"></i></button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- RIGHT: Widgets Sidebar -->
+            <aside class="sidebar-widgets">
+
+                <!-- Widget: Server Time (Digital Clock) -->
+                <div class="widget black-widget anim-target" data-anim-delay="300">
+                    <div class="widget-header">
+                        <h3>Server Time</h3>
+                        <i class="ri-wifi-line"></i>
+                    </div>
+                    <span class="server-clock" id="digital-clock">--:--:--</span>
+                </div>
+
+                <!-- Widget: Lo-fi Radio Player -->
+                <div class="widget dark-widget anim-target" data-anim-delay="400">
+                    <p class="radio-label">Support Radio</p>
+                    <div class="radio-controls">
+                        <button class="radio-btn interactive-btn" id="radio-toggle">
+                            <i class="ri-play-circle-fill"></i>
+                        </button>
+                        <span class="radio-status" id="radio-status">Offline</span>
+                    </div>
+                    <div class="volume-control">
+                        <i class="ri-volume-down-line"></i>
+                        <input type="range" id="volume-slider" min="0" max="100" value="50" class="volume-slider">
+                        <i class="ri-volume-up-line"></i>
+                    </div>
+                    <audio id="radio-audio" loop crossorigin="anonymous">
+                        <!-- Lo-fi stream options -->
+                        <source src="https://streams.ilovemusic.de/iloveradio17.mp3" type="audio/mpeg">
+                        <source src="https://stream.laut.fm/lofi" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <!-- Widget: NPC Quotes (Typewriter) -->
+                <div class="widget glass-widget anim-target" data-anim-delay="500">
+                    <h4>NPC Says:</h4>
+                    <p class="quote-text" id="npc-quote">[ Initializing... ]</p>
+                    <button class="grid-btn interactive-btn" id="new-quote" title="New Quote">
+                        <i class="ri-refresh-line"></i>
+                    </button>
+                </div>
+
+                <!-- Widget: Stats -->
+                <div class="widget promo-widget anim-target" data-anim-delay="600">
+                    <div class="promo-content">
+                        <span class="promo-number">∞</span>
+                        <span class="promo-label">support/hari</span>
+                    </div>
+                    <div class="promo-heart"><i class="ri-heart-3-fill"></i></div>
+                </div>
+
+                <!-- Widget: Valentine Card Link -->
+                <div class="widget valentine-widget anim-target" data-anim-delay="650">
+                    <a href="pages/card/card.html" class="valentine-link" title="Buka Kartu Valentine">
+                        <div class="valentine-link-content">
+                            <i class="ri-heart-3-fill valentine-icon"></i>
+                            <div class="valentine-text">
+                                <span class="valentine-label">SPECIAL CARD</span>
+                                <span class="valentine-desc">Buka Kartu Valentine →</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Widget: Loot Box Link (NEW) -->
+                <div class="widget black-widget anim-target" data-anim-delay="680"
+                    style="border-color: var(--accent-yellow);">
+                    <a href="pages/lootbox.html"
+                        style="text-decoration: none; display: flex; align-items: center; gap: 12px; color: var(--text-primary);">
+                        <div style="font-size: 1.8rem; color: var(--accent-yellow);">
+                            <i class="ri-treasure-map-line"></i>
+                        </div>
+                        <div>
+                            <h4
+                                style="font-size: 0.8rem; font-family: var(--font-tech); color: var(--accent-yellow); letter-spacing: 1px;">
+                                EMERGENCY LOOT</h4>
+                            <p style="font-size: 0.65rem; color: var(--text-muted);">Open for HP refill</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Widget: Mini Todo -->
+                <div class="widget todo-widget anim-target" data-anim-delay="700">
+                    <div class="todo-header">
+                        <h4><i class="ri-task-line"></i> TA Tasks</h4>
+                        <button class="todo-add-btn" id="todo-add" title="Add Task">
+                            <i class="ri-add-line"></i>
+                        </button>
+                    </div>
+                    <ul class="todo-list" id="todo-list">
+                        <!-- Dynamic todo items -->
+                    </ul>
+                    <input type="text" class="todo-input" id="todo-input" placeholder="Add new task..." maxlength="50">
+                </div>
+
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- EASTER EGG: Secret Modal (Konami Code) -->
+    <div class="secret-modal-overlay" id="secret-modal">
+        <div class="secret-modal">
+            <!-- Close Button -->
+            <button class="secret-close" id="secret-close">
+                <i class="ri-close-line"></i>
+            </button>
+
+            <!-- Achievement Header -->
+            <div class="secret-header">
+                <div class="achievement-icon">🏆</div>
+                <h2>ACHIEVEMENT UNLOCKED</h2>
+                <p class="achievement-name">The Hidden Heart Protocol</p>
+            </div>
+
+            <!-- Photo Area -->
+            <div class="secret-photo">
+                <img src="https://placehold.co/400x300/ff6b9d/ffffff?text=Our+Photo" alt="Our Photo"
+                    onerror="this.src='https://via.placeholder.com/200x200/ff6b9d/ffffff?text=💕'">
+            </div>
+
+            <!-- Secret Message -->
+            <div class="secret-message">
+                <h3>Untuk Kamu yang Lagi Berjuang...</h3>
+                <p>
+                    Hei, aku tahu TA itu berat. Tapi ingat, kamu nggak sendirian.
+                    Aku di sini, siap jadi NPC support-mu kapanpun kamu butuh.
+                    <br><br>
+                    Kalau stuck, istirahat dulu. Kalau capek, tidur dulu.
+                    Kalau butuh teman ngobrol, chat aku aja.
+                    <br><br>
+                    Kamu pasti bisa. Aku percaya sama kamu. 💪
+                </p>
+                <p class="secret-signature">— Your Personal Healer ❤️</p>
+            </div>
+
+            <!-- Reward Voucher -->
+            <div class="reward-voucher">
+                <div class="voucher-ribbon">🎫 SPECIAL REWARD</div>
+                <div class="voucher-content">
+                    <span class="voucher-title">Voucher Pijat Pundak</span>
+                    <span class="voucher-desc">Valid selamanya • Bisa ditukar kapanpun</span>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <p class="secret-footer">
+                <i class="ri-heart-fill"></i> Happy Valentine's Day <i class="ri-heart-fill"></i>
+            </p>
+        </div>
+    </div>
+
+    <!-- MEMORY FRAGMENT: Floating Action Button -->
+    <button class="memory-fab" id="memory-fab" title="Open Memory Log">
+        <i class="ri-film-line"></i>
+        <span class="fab-ring"></span>
+        <span class="fab-label">Memory Log</span>
+    </button>
+
+    <!-- MEMORY FRAGMENT: Radio Muted Toast -->
+    <div class="memory-toast" id="memory-toast">
+        <i class="ri-volume-mute-line"></i>
+        <span>Radio dimute otomatis</span>
+    </div>
+
+    <!-- MEMORY FRAGMENT: Video Modal -->
+    <div class="memory-overlay" id="memory-overlay">
+        <div class="memory-modal">
+            <!-- Animated Gradient Border -->
+            <div class="memory-border-glow"></div>
+
+            <!-- Scanline Overlay -->
+            <div class="memory-scanlines"></div>
+
+            <!-- Close Button -->
+            <button class="memory-close" id="memory-close" title="Tutup (Esc)">
+                <i class="ri-close-line"></i>
+            </button>
+
+            <!-- Header -->
+            <div class="memory-header">
+                <div class="memory-header-badge">
+                    <i class="ri-lock-unlock-line"></i>
+                    <span>UNLOCKED</span>
+                </div>
+                <h2>MEMORY FRAGMENT</h2>
+                <p class="memory-subtitle">// classified_log.unlocked</p>
+            </div>
+
+            <!-- Video Container -->
+            <div class="memory-video-wrapper" id="memory-video-wrapper">
+                <!-- Loading Spinner -->
+                <div class="memory-loader" id="memory-loader">
+                    <div class="memory-spinner"></div>
+                    <span>Loading memory...</span>
+                </div>
+
+                <!-- Big Play Overlay (Click-to-Play) -->
+                <div class="memory-play-overlay" id="memory-play-overlay">
+                    <div class="memory-play-big">
+                        <i class="ri-play-fill"></i>
+                    </div>
+                </div>
+
+                <video id="memory-video" preload="metadata" playsinline>
+                    <source src="assets/media/special.mp4" type="video/mp4">
+                    Browser tidak mendukung video.
+                </video>
+            </div>
+
+            <!-- Custom Controls -->
+            <div class="memory-controls">
+                <button class="memory-ctrl-btn" id="memory-play-btn" title="Play / Pause (Space)">
+                    <i class="ri-play-fill"></i>
+                </button>
+
+                <div class="memory-progress-wrap">
+                    <div class="memory-progress-bar" id="memory-progress-bar">
+                        <div class="memory-progress-buffered" id="memory-buffered"></div>
+                        <div class="memory-progress-filled" id="memory-filled"></div>
+                        <input type="range" class="memory-progress" id="memory-progress" min="0" max="100" value="0"
+                            step="0.1">
+                    </div>
+                    <div class="memory-time-row">
+                        <span class="memory-time" id="memory-time-current">0:00</span>
+                        <span class="memory-time" id="memory-time-duration">0:00</span>
+                    </div>
+                </div>
+
+                <div class="memory-right-controls">
+                    <!-- Volume -->
+                    <div class="memory-volume-wrap">
+                        <button class="memory-ctrl-btn memory-ctrl-sm" id="memory-mute-btn" title="Mute / Unmute (M)">
+                            <i class="ri-volume-up-line"></i>
+                        </button>
+                        <div class="memory-volume-slider-wrap">
+                            <input type="range" class="memory-volume-slider" id="memory-volume" min="0" max="100"
+                                value="80" step="1">
+                        </div>
+                    </div>
+
+                    <!-- Fullscreen -->
+                    <button class="memory-ctrl-btn memory-ctrl-sm" id="memory-fullscreen-btn" title="Fullscreen (F)">
+                        <i class="ri-fullscreen-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Keyboard Shortcuts Hint -->
+            <div class="memory-shortcuts">
+                <span><kbd>Space</kbd> Play/Pause</span>
+                <span><kbd>M</kbd> Mute</span>
+                <span><kbd>F</kbd> Fullscreen</span>
+                <span><kbd>←</kbd><kbd>→</kbd> Seek</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+     HIDDEN MINIGAME: PAC-MAN - ENHANCED VERSION
+     Full-screen game overlay with modern UI
+============================================ -->
+
+    <div class="pacman-overlay" id="pacman-overlay">
+        <div class="pacman-container">
+
+            <!-- Header with title and close button -->
+            <div class="pacman-header">
+                <div class="pacman-title">
+                    <span class="pacman-icon">👾</span>
+                    <span>PROTOCOL: PAC-MAN</span>
+                </div>
+
+                <!-- Game Stats HUD -->
+                <div class="pacman-hud">
+                    <div class="pacman-stat">
+                        <div class="pacman-stat-label">Score</div>
+                        <div class="pacman-stat-value" id="pacman-score">0</div>
+                    </div>
+
+                    <div class="pacman-stat">
+                        <div class="pacman-stat-label">Lives</div>
+                        <div class="pacman-stat-value" id="pacman-lives">❤️❤️❤️</div>
+                    </div>
+
+                    <div class="pacman-stat">
+                        <div class="pacman-stat-label">Level</div>
+                        <div class="pacman-stat-value" id="pacman-level">1</div>
+                    </div>
+                </div>
+
+                <!-- Close Button -->
+                <button class="pacman-close" id="pacman-close" title="Exit Game" aria-label="Close game">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Game Canvas -->
+            <canvas id="pacman-canvas" role="img" aria-label="Pac-Man game canvas"></canvas>
+
+            <!-- Controls Hint -->
+            <div class="pacman-controls-hint">
+                <div class="pacman-control-group">
+                    <kbd>↑</kbd>
+                    <kbd>↓</kbd>
+                    <kbd>←</kbd>
+                    <kbd>→</kbd>
+                    <span>Move</span>
+                </div>
+                <div class="pacman-control-group">
+                    <kbd>WASD</kbd>
+                    <span>Alternative</span>
+                </div>
+                <div class="pacman-control-group">
+                    <kbd>Space</kbd>
+                    <span>Pause</span>
+                </div>
+                <div class="pacman-control-group">
+                    <kbd>Esc</kbd>
+                    <span>Exit</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Optional: Add to your main HTML file right before closing </body> tag -->
+    <!-- Make sure to also include the CSS and JS files:
+<link rel="stylesheet" href="pacman-styles.css">
+<script src="pacman-game.js" defer></script>
+-->
+
+
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/game.js"></script>
+</body>
+
+</html>

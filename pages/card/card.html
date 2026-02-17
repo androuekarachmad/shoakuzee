@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="HandheldFriendly" content="true">
+  <title>Special Card // NPC Support System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/balloon-css/0.5.0/balloon.min.css">
+  <link href="https://afeld.github.io/emoji-css/emoji.css" rel="stylesheet">
+  <link rel="stylesheet" href="card_style.css">
+  <link rel="stylesheet" href="card.css">
+</head>
+
+<body>
+
+  <!-- Background Overlay -->
+  <div class="card-page-bg"></div>
+
+  <!-- Back to Dashboard Button -->
+  <a href="../../index.html" class="back-btn" title="Kembali ke Dashboard">
+    <i class="ri-arrow-left-s-line"></i>
+    <span>Kembali</span>
+  </a>
+
+  <div id="card">
+    <div id="card-inside">
+      <div class="wrap">
+        <center>
+          <p class="animated infinite wobble"><b><u>Happy Valentine, Player 1 </b></u></p>
+          <center>
+            <p>
+              Login successful. Ini kiriman HP & Mana buat nemenin kak Indy grinding skripsi.
+              Terlepas dari status kita sekarang, atau gimana nanti <i>ending scene</i>-nya...
+              aku cuma pengen kak Ifndy tau kalau aku tetap di sini buat dukung kak Indy. <i
+                class="em-svg em-blush"></i>
+            </p>
+            <p>
+              Kak Indy tetap Player 1 yang paling hebat di mataku.
+              Aku siap jadi NPC Support kapanpun kak Indy butuh bantuan, <i>no strings attached</i>.
+              Kalau stuck, istirahat dulu. Kalau capek, log off sebentar.
+              Tapi ingat, <i>you don't have to play solo</i>. Kalau butuh backup, aku selalu ada. Semangat! 💪
+            </p>
+            <p class="signed">
+              <u>Made with genuine care <i class="em-svg em-heart"></i></b><b> By Ando</u>
+            </p>
+      </div>
+    </div>
+    <div id="card-front">
+      <button id="sound-btn"><i class="ri-volume-up-line"></i></button>
+      <div class="wrap">
+        <h1 class="animated infinite swing">Happy Valentine, Player 1</h1>
+        <div class="pixel-heart-container">
+          <svg class="pixel-heart" viewBox="0 0 200 180" width="200" height="180">
+            <!-- Pixel Heart Shape -->
+            <g fill="var(--accent-pink, #ff6b9d)">
+              <!-- Row 1 -->
+              <rect x="40" y="10" width="20" height="20" />
+              <rect x="60" y="10" width="20" height="20" />
+              <rect x="100" y="10" width="20" height="20" />
+              <rect x="120" y="10" width="20" height="20" />
+              <!-- Row 2 -->
+              <rect x="20" y="30" width="20" height="20" />
+              <rect x="40" y="30" width="20" height="20" />
+              <rect x="60" y="30" width="20" height="20" />
+              <rect x="80" y="30" width="20" height="20" />
+              <rect x="100" y="30" width="20" height="20" />
+              <rect x="120" y="30" width="20" height="20" />
+              <rect x="140" y="30" width="20" height="20" />
+              <!-- Row 3 -->
+              <rect x="20" y="50" width="20" height="20" />
+              <rect x="40" y="50" width="20" height="20" />
+              <rect x="60" y="50" width="20" height="20" />
+              <rect x="80" y="50" width="20" height="20" />
+              <rect x="100" y="50" width="20" height="20" />
+              <rect x="120" y="50" width="20" height="20" />
+              <rect x="140" y="50" width="20" height="20" />
+              <!-- Row 4 -->
+              <rect x="20" y="70" width="20" height="20" />
+              <rect x="40" y="70" width="20" height="20" />
+              <rect x="60" y="70" width="20" height="20" />
+              <rect x="80" y="70" width="20" height="20" />
+              <rect x="100" y="70" width="20" height="20" />
+              <rect x="120" y="70" width="20" height="20" />
+              <rect x="140" y="70" width="20" height="20" />
+              <!-- Row 5 -->
+              <rect x="40" y="90" width="20" height="20" />
+              <rect x="60" y="90" width="20" height="20" />
+              <rect x="80" y="90" width="20" height="20" />
+              <rect x="100" y="90" width="20" height="20" />
+              <rect x="120" y="90" width="20" height="20" />
+              <!-- Row 6 -->
+              <rect x="60" y="110" width="20" height="20" />
+              <rect x="80" y="110" width="20" height="20" />
+              <rect x="100" y="110" width="20" height="20" />
+              <!-- Row 7 (tip) -->
+              <rect x="80" y="130" width="20" height="20" />
+            </g>
+            <!-- HP Bar label -->
+            <text x="100" y="175" text-anchor="middle" font-family="Rajdhani, sans-serif" font-size="14"
+              font-weight="700" fill="rgba(255,255,255,0.6)" letter-spacing="3">HP RESTORED</text>
+          </svg>
+        </div>
+      </div>
+      <button id="open" data-balloon="Click to Open Card !" data-balloon-length="medium" data-balloon-pos="left"
+        data-balloon-visible>&gt;</button>
+      <button id="close" data-balloon="! bɿɒɔ ɘƨolɔ oɈ ʞɔilƆ" data-balloon-length="medium" data-balloon-pos="left"
+        data-balloon-visible>&lt;</button>
+      <div class="card-front_inside">
+        <br> <br> <br>
+        <div class="polaroid">
+          <div class="img" style="background-image: url('cool2.jpg')"></div>
+        </div>
+        <div data-balloon="Definisi 'Game Mode' yang sebenernya. 
+            Gak banyak gaya, cuma fokus sama apa yang ada di depan mata. 
+            Vibe-nya tenang dan apa adanya." data-balloon-length="large" data-balloon-pos="up" data-balloon-visible>
+        </div>
+        <div class="shadow"></div>
+      </div>
+      <audio id="sound-player" loop>
+        <source src="https://streams.ilovemusic.de/iloveradio17.mp3" type="audio/mpeg">
+        <source src="https://stream.laut.fm/lofi" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <script>
+      const btn = document.getElementById("sound-btn");
+      const audio = document.getElementById("sound-player");
+
+      btn.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play();
+          btn.innerHTML = '<i class="ri-volume-up-line"></i>';
+        } else {
+          audio.pause();
+          audio.currentTime = 0;
+          btn.innerHTML = '<i class="ri-volume-mute-line"></i>';
+        }
+      });
+    </script>
+    <script src="card_script.js"></script>
+
+    <!-- ============================================
+       DLC MODAL - Post-Credits Scene
+  ============================================ -->
+    <div class="dlc-overlay" id="dlc-overlay">
+      <div class="dlc-modal" id="dlc-modal">
+        <!-- Header -->
+        <div class="dlc-header">
+          <div class="dlc-icon"><i class="ri-download-2-line"></i></div>
+          <h2 class="dlc-title">⚠ NEW DLC DETECTED</h2>
+          <p class="dlc-subtitle">PATCH V.2.0 PENDING</p>
+        </div>
+
+        <!-- Body -->
+        <div class="dlc-body">
+          <p class="dlc-message">
+            System mendeteksi potensi <em>update</em> baru. Patch ini berisi
+            <strong>"keseruan yang kamu mau"</strong> & fitur support tambahan.
+          </p>
+          <div class="dlc-status">
+            <i class="ri-lock-2-line"></i>
+            <span>Status: <strong>Locked by Admin Permission</strong></span>
+          </div>
+          <p class="dlc-question">Apakah kamu mengizinkan instalasi di masa depan?</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="dlc-actions">
+          <button class="dlc-btn dlc-btn-primary" id="dlc-allow">
+            <i class="ri-lock-unlock-line"></i> Allow Access / Unlock
+          </button>
+          <button class="dlc-btn dlc-btn-secondary" id="dlc-deny">
+            <i class="ri-shield-line"></i> Keep Current Version
+          </button>
+        </div>
+
+        <!-- Confetti Canvas -->
+        <canvas id="dlc-confetti" class="dlc-confetti"></canvas>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="dlc-toast" id="dlc-toast">
+      <i class="ri-checkbox-circle-fill"></i>
+      <span>Permission saved. Waiting for Player 1's command.</span>
+    </div>
+
+    <!-- DLC Modal Script -->
+    <script>
+      (function () {
+        // === STATE ===
+        let dlcShown = false;
+        let cardHasBeenOpened = false;
+
+        // === ELEMENTS ===
+        const overlay = document.getElementById('dlc-overlay');
+        const modal = document.getElementById('dlc-modal');
+        const allowBtn = document.getElementById('dlc-allow');
+        const denyBtn = document.getElementById('dlc-deny');
+        const toast = document.getElementById('dlc-toast');
+        const confettiCanvas = document.getElementById('dlc-confetti');
+        const closeCardBtn = document.getElementById('close');
+
+        // Track if card was opened (so we only trigger on a real close)
+        const openCardBtn = document.getElementById('open');
+        if (openCardBtn) {
+          openCardBtn.addEventListener('click', function () {
+            cardHasBeenOpened = true;
+          });
+        }
+
+        // === TRIGGER: After Close Card ===
+        if (closeCardBtn) {
+          closeCardBtn.addEventListener('click', function () {
+            if (dlcShown || !cardHasBeenOpened) return;
+            dlcShown = true;
+            // Wait for card close animation (1s) + 1.5s dramatic pause
+            setTimeout(showDLCModal, 2500);
+          });
+        }
+
+        // === SHOW MODAL ===
+        function showDLCModal() {
+          overlay.classList.add('active');
+          // Stagger entrance
+          setTimeout(function () {
+            modal.classList.add('visible');
+          }, 50);
+        }
+
+        // === HIDE MODAL ===
+        function hideDLCModal() {
+          modal.classList.remove('visible');
+          setTimeout(function () {
+            overlay.classList.remove('active');
+          }, 400);
+        }
+
+        // === DENY BUTTON ===
+        if (denyBtn) {
+          denyBtn.addEventListener('click', hideDLCModal);
+        }
+
+        // === ALLOW BUTTON ===
+        if (allowBtn) {
+          allowBtn.addEventListener('click', function () {
+            // Change button state
+            allowBtn.classList.add('granted');
+            allowBtn.innerHTML = '<i class="ri-check-line"></i> Access Granted';
+            allowBtn.disabled = true;
+            denyBtn.style.display = 'none';
+
+            // Launch confetti
+            launchConfetti();
+
+            // Show toast after 800ms
+            setTimeout(showToast, 800);
+
+            // Close modal after 3s
+            setTimeout(hideDLCModal, 3000);
+          });
+        }
+
+        // === TOAST ===
+        function showToast() {
+          toast.classList.add('show');
+          setTimeout(function () {
+            toast.classList.remove('show');
+          }, 3500);
+        }
+
+        // === CONFETTI SYSTEM ===
+        function launchConfetti() {
+          const ctx = confettiCanvas.getContext('2d');
+          const rect = modal.getBoundingClientRect();
+          confettiCanvas.width = rect.width;
+          confettiCanvas.height = rect.height;
+          confettiCanvas.style.display = 'block';
+
+          const particles = [];
+          const colors = ['#ff6b9d', '#6ee7ff', '#b794f6', '#6ee7b7', '#fde68a', '#ff8fab'];
+          const total = 80;
+
+          for (let i = 0; i < total; i++) {
+            particles.push({
+              x: rect.width / 2 + (Math.random() - 0.5) * 60,
+              y: rect.height * 0.55,
+              vx: (Math.random() - 0.5) * 12,
+              vy: -(Math.random() * 8 + 4),
+              size: Math.random() * 6 + 3,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rotation: Math.random() * 360,
+              rotSpeed: (Math.random() - 0.5) * 10,
+              gravity: 0.15 + Math.random() * 0.1,
+              opacity: 1,
+              decay: 0.005 + Math.random() * 0.008
+            });
+          }
+
+          let frame = 0;
+          function animate() {
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let alive = false;
+
+            particles.forEach(function (p) {
+              if (p.opacity <= 0) return;
+              alive = true;
+              p.x += p.vx;
+              p.vy += p.gravity;
+              p.y += p.vy;
+              p.vx *= 0.98;
+              p.rotation += p.rotSpeed;
+              p.opacity -= p.decay;
+
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rotation * Math.PI / 180);
+              ctx.globalAlpha = Math.max(0, p.opacity);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+              ctx.restore();
+            });
+
+            frame++;
+            if (alive && frame < 200) {
+              requestAnimationFrame(animate);
+            } else {
+              ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+              confettiCanvas.style.display = 'none';
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+      })();
+    </script>
+
+</body>
+
+</html>

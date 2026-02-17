@@ -1,0 +1,754 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* --- CSS VARIABLES (inherited from dashboard) --- */
+:root {
+  --bg-deep: #0a0a12;
+  --bg-dark: #12121a;
+  --bg-surface: #1a1a25;
+  --glass-dark: rgba(20, 20, 35, 0.75);
+  --accent-pink: #ff6b9d;
+  --accent-cyan: #6ee7ff;
+  --accent-purple: #b794f6;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --font-main: 'Outfit', sans-serif;
+  --font-tech: 'Rajdhani', sans-serif;
+  --radius-widget: 28px;
+  --radius-button: 20px;
+}
+
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-deep);
+  background-image: none;
+  font-family: var(--font-main);
+  margin: 0;
+  overflow: hidden;
+}
+
+/* --- Background Effect --- */
+.card-page-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(110, 231, 255, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(183, 148, 246, 0.05) 0%, transparent 60%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* --- Back Button --- */
+.back-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--glass-dark);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-button);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-tech);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.back-btn i {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.back-btn:hover {
+  color: var(--accent-cyan);
+  border-color: rgba(110, 231, 255, 0.3);
+  box-shadow: 0 0 25px rgba(110, 231, 255, 0.15);
+}
+
+.back-btn:hover i {
+  transform: translateX(-4px);
+}
+
+/* --- Card Container --- */
+#card-front {
+  color: var(--text-primary);
+  z-index: 10;
+}
+
+#card,
+#card-front,
+#card-inside {
+  height: 580px;
+}
+
+.wrap {
+  padding: 1.5em 2.5em;
+  height: 100%;
+}
+
+#card-front,
+#card-inside {
+  width: 50%;
+  -webkit-box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 107, 157, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 107, 157, 0.3);
+  position: absolute;
+  left: 50%;
+}
+
+/* --- Card Inside (Opened) --- */
+#card-inside .wrap {
+  background: rgba(20, 20, 35, 0.95);
+  -webkit-box-shadow: inset 2px 0 1px rgba(0, 0, 0, 0.3);
+  box-shadow: inset 2px 0 1px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#card {
+  width: 960px;
+  margin: auto;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-perspective: 5000px;
+  perspective: 5000px;
+  -webkit-transform: translateX(-25%);
+  transform: translateX(-25%);
+  -webkit-transition: -webkit-transform 1s ease-in-out;
+  transition: -webkit-transform 1s ease-in-out;
+  transition: transform 1s ease-in-out;
+  transition: transform 1s ease-in-out, -webkit-transform 1s ease-in-out;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+}
+
+/* --- Card Title (Front) --- */
+#card h1 {
+  text-align: center;
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: 60px;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 30px rgba(110, 231, 255, 0.4),
+    0 0 60px rgba(255, 107, 157, 0.2);
+  color: var(--accent-cyan);
+}
+
+/* --- Card Inside Text --- */
+#card-inside {
+  font-size: 1.15em;
+  line-height: 1.6;
+  font-family: var(--font-main);
+  color: var(--text-secondary);
+  font-style: normal;
+}
+
+#card-inside p {
+  margin-top: 1em;
+}
+
+#card-inside p:first-child {
+  margin-top: 0;
+}
+
+#card-inside p b,
+#card-inside p u {
+  color: var(--accent-pink);
+  text-shadow: 0 0 15px rgba(255, 107, 157, 0.3);
+}
+
+p.signed {
+  text-align: center;
+  font-family: var(--font-tech);
+  font-size: 1em;
+  color: var(--accent-cyan);
+  letter-spacing: 1px;
+  margin-top: 2em;
+}
+
+/* --- Card Front Styling --- */
+#card-front {
+  background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
+  -webkit-transform-origin: left;
+  transform-origin: left;
+  -webkit-transition: -webkit-transform 1s linear;
+  transition: -webkit-transform 1s linear;
+  transition: transform 1s linear;
+  transition: transform 1s linear, -webkit-transform 1s linear;
+  position: relative;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  -webkit-perspective: 5000px;
+  perspective: 5000px;
+}
+
+#card-front:before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: block;
+  background-color: var(--bg-dark);
+  -webkit-transform: translateZ(-1px);
+  transform: translateZ(-1px);
+}
+
+#card-front .wrap {
+  -webkit-transition: background 1s linear;
+  transition: background 1s linear;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* --- Open/Close Buttons --- */
+#card-front button#open,
+#card-front button#close {
+  position: absolute;
+  bottom: 1em;
+  right: -12px;
+  background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+  color: #FFF;
+  font-family: var(--font-tech);
+  font-weight: bold;
+  font-size: 1.5em;
+  padding: .5em;
+  border: none;
+  cursor: pointer;
+  -webkit-box-shadow: 0 4px 20px rgba(255, 107, 157, 0.4);
+  box-shadow: 0 4px 20px rgba(255, 107, 157, 0.4);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+#card-front button#open:hover,
+#card-front button#close:hover {
+  box-shadow: 0 4px 30px rgba(255, 107, 157, 0.6);
+  transform: scale(1.1);
+}
+
+#close {
+  display: none;
+}
+
+#card.open-fully {
+  -webkit-transform: translateX(0%);
+  transform: translateX(0%);
+}
+
+#card.open-fully #close,
+#card-open-half #close {
+  display: inline;
+}
+
+#card.open-fully #open {
+  display: none;
+}
+
+#card.open-half #card-front,
+#card.close-half #card-front {
+  -webkit-transform: rotateY(-90deg);
+  transform: rotateY(-90deg);
+}
+
+#card.open-half .shadow {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#card.open-fully #card-front,
+#card.close-half #card-front {
+  background: rgba(20, 20, 35, 0.95);
+}
+
+#card.open-fully #card-front {
+  -webkit-transform: rotateY(-180deg);
+  transform: rotateY(-180deg);
+}
+
+#card.open-fully .shadow {
+  background-color: rgba(0, 0, 0, 0);
+}
+
+/* --- Pixel Heart --- */
+.pixel-heart-container {
+  position: absolute;
+  bottom: 20%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pixel-heart {
+  display: block;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.5));
+}
+
+/* ============================================== Heartbeat Pulse */
+@-webkit-keyframes heartbeat {
+
+  0%,
+  100% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.5));
+  }
+
+  14% {
+    -webkit-transform: scale(1.15);
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 40px rgba(255, 107, 157, 0.7));
+  }
+
+  28% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.5));
+  }
+
+  42% {
+    -webkit-transform: scale(1.1);
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 35px rgba(255, 107, 157, 0.6));
+  }
+
+  56% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.5));
+  }
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.5));
+  }
+
+  14% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 40px rgba(255, 107, 157, 0.7));
+  }
+
+  28% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.5));
+  }
+
+  42% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 35px rgba(255, 107, 157, 0.6));
+  }
+
+  56% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 25px rgba(255, 107, 157, 0.5));
+  }
+}
+
+/* --- Card Front Inside (Back face) --- */
+.card-front_inside {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  width: 80%;
+  margin: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(-1px) rotateY(180deg);
+  transform: translateZ(-1px) rotateY(180deg);
+  background-color: rgba(20, 20, 35, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(-2px) rotateY(180deg);
+  transform: translateZ(-2px) rotateY(180deg);
+  pointer-events: none;
+  -webkit-transition: background 1s linear;
+  transition: background 1s linear;
+}
+
+/* --- Polaroid Photo --- */
+.polaroid {
+  width: 220px;
+  height: 240px;
+  position: absolute;
+  float: left;
+  background: var(--bg-dark);
+  border: 7px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 50px solid rgba(255, 255, 255, 0.1);
+  -webkit-box-shadow: 0 0 20px rgba(255, 107, 157, 0.15);
+  box-shadow: 0 0 20px rgba(255, 107, 157, 0.15);
+  overflow: hidden;
+  left: 0;
+  right: 0;
+  margin: auto;
+  -webkit-transform: rotate(-5deg);
+  transform: rotate(-5deg);
+  clear: both;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 4px;
+}
+
+.polaroid img,
+.polaroid .img {
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background-position: center;
+  background-size: cover;
+  -webkit-animation: fade-in 20s ease-in;
+  animation: fade-in 20s ease-in;
+  -webkit-animation-iteration-count: 1;
+  animation-iteration-count: 1;
+}
+
+@-webkit-keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (max-width: 1024px)
+============================================ */
+@media (max-width: 1024px) {
+  #card {
+    width: 800px;
+    transform: translateX(-25%);
+  }
+
+  #card,
+  #card-front,
+  #card-inside {
+    height: 500px;
+  }
+
+  #card h1 {
+    font-size: 46px;
+  }
+
+  #card-inside {
+    font-size: 1em;
+  }
+
+  .pixel-heart-container {
+    bottom: 20%;
+  }
+
+  .pixel-heart {
+    width: 180px;
+    height: auto;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE (max-width: 768px)
+   Vertical Stack — Disable 3D Flip
+============================================ */
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    height: auto;
+    display: block;
+    padding: 70px 16px 40px;
+  }
+
+  /* --- Back Button Mobile --- */
+  .back-btn {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    padding: 10px 14px;
+    font-size: 0.8rem;
+    border-radius: 14px;
+    z-index: 200;
+  }
+
+  .back-btn span {
+    display: none;
+  }
+
+  .back-btn i {
+    font-size: 1.4rem;
+  }
+
+  /* --- Card Container: Full width, no 3D --- */
+  #card {
+    width: 100% !important;
+    max-width: 400px;
+    height: auto !important;
+    margin: 0 auto;
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    transform-style: flat !important;
+    perspective: none !important;
+  }
+
+  #card.open-half,
+  #card.open-fully,
+  #card.close-half {
+    transform: none !important;
+  }
+
+  /* --- Card Front: Full width block --- */
+  #card-front {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 480px;
+    position: relative !important;
+    left: auto !important;
+    border-radius: 24px;
+    transform: none !important;
+    transform-origin: center !important;
+    transform-style: flat !important;
+    perspective: none !important;
+    transition: opacity 0.5s ease, min-height 0.5s ease, padding 0.5s ease;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 1px rgba(255, 107, 157, 0.3);
+  }
+
+  #card-front .wrap {
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    transition: opacity 0.4s ease;
+  }
+
+  /* --- Card Inside: Hidden by default, appears when opened --- */
+  #card-inside {
+    width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    left: auto !important;
+    border-radius: 24px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.6s ease, opacity 0.5s ease, margin 0.4s ease;
+    margin-top: 0;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  #card-inside .wrap {
+    border-radius: 24px;
+    padding: 2em 1.8em;
+    min-height: 320px;
+  }
+
+  /* ---- Open States ---- */
+
+  /* Half open: card front starts fading */
+  #card.open-half #card-front {
+    transform: none !important;
+    opacity: 0.6;
+  }
+
+  #card.close-half #card-front {
+    transform: none !important;
+    background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%) !important;
+  }
+
+  /* Fully open: front collapses, inside appears */
+  #card.open-fully #card-front {
+    transform: none !important;
+    background: rgba(20, 20, 35, 0.95) !important;
+    min-height: 0 !important;
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  #card.open-fully #card-front .wrap {
+    opacity: 0;
+  }
+
+  #card.open-fully #card-inside {
+    max-height: 900px;
+    opacity: 1;
+    margin-top: 0;
+  }
+
+  /* --- Card Title --- */
+  #card h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    padding: 10px 5px;
+  }
+
+  /* --- Open/Close Buttons --- */
+  #card-front button#open,
+  #card-front button#close {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    min-width: 50px;
+    min-height: 50px;
+    font-size: 1.3em;
+    padding: 0.5em 0.6em;
+    border-radius: 16px;
+    z-index: 20;
+  }
+
+  /* --- Inside Text --- */
+  #card-inside {
+    font-size: 0.95em;
+    line-height: 1.55;
+  }
+
+  p.signed {
+    margin-top: 1.5em;
+    font-size: 0.9em;
+  }
+
+  /* --- Pixel Heart (Scale down) --- */
+  .pixel-heart-container {
+    bottom: 15%;
+  }
+
+  .pixel-heart {
+    width: 150px;
+    height: auto;
+  }
+
+  /* --- Hide 3D backface elements (not needed in vertical layout) --- */
+  .shadow {
+    display: none;
+  }
+
+  .card-front_inside {
+    display: none;
+  }
+
+  .polaroid {
+    display: none;
+  }
+
+  /* --- Sound Button --- */
+  #sound-btn {
+    width: 44px;
+    height: 44px;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
+    font-size: 18px;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - SMALL MOBILE (max-width: 480px)
+============================================ */
+@media (max-width: 480px) {
+  body {
+    padding: 60px 12px 30px;
+  }
+
+  #card {
+    max-width: 340px;
+  }
+
+  #card-front {
+    min-height: 420px;
+  }
+
+  #card h1 {
+    font-size: 30px;
+  }
+
+  #card-inside {
+    font-size: 0.9em;
+  }
+
+  #card-inside .wrap {
+    padding: 1.5em 1.4em;
+    min-height: 280px;
+  }
+
+  .pixel-heart {
+    width: 130px;
+    height: auto;
+  }
+
+  .pixel-heart-container {
+    bottom: 12%;
+  }
+}
+
+/* ============================================
+   RESPONSIVE - VERY SMALL (max-width: 360px)
+============================================ */
+@media (max-width: 360px) {
+  body {
+    padding: 55px 10px 25px;
+  }
+
+  #card {
+    max-width: 300px;
+  }
+
+  #card-front {
+    min-height: 380px;
+  }
+
+  #card h1 {
+    font-size: 26px;
+  }
+
+  #card-inside .wrap {
+    padding: 1.2em 1.2em;
+  }
+}
